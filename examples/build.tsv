@@ -1,0 +1,12 @@
+# time_ms	step	op	id	bytes	policy
+0	checkout	alloc	repo	512MiB	keep
+15	download	alloc	download/archive-cache	2GiB	cache
+20	extract	use	download/archive-cache		
+25	extract	alloc	deps/tree	1536MiB	keep
+40	compile	alloc	build/output	1GiB	keep
+50	package	use	build/output		
+51	package	alloc	dist/bundle	2GiB	keep
+60	post-build	free	download/archive-cache		
+62	post-build	free	deps/tree		
+68	post-build	free	build/output		
+70	upload	use	dist/bundle		
